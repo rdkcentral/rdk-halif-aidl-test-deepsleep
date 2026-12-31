@@ -62,6 +62,12 @@ class  VTS_DEEPSLEEP_L3_SimulateErrorScenario(deepsleepHelperClass):
         results = True
         self.testcase = "EnterDeepSleep"
 
+        if self.platform != "vDevice":
+            results = "SKIPPED"
+            self.log.stepStart(f'Test Suit: {DEEPSLEEP_L3_TEST_SUITE_NAME} Test Case: {self.testcase}')
+            self.log.stepResult(results, f'Test Suit: {DEEPSLEEP_L3_TEST_SUITE_NAME} Test Case: {self.testcase} SKIP test. This test is only for vDevice')
+            return results
+        
         self.profileConfiguration = ConfigRead(self.moduleHFPFile, self.interfaceName)
         inputlist = self.profileConfiguration.supportedTriggers
         outputlist = []
